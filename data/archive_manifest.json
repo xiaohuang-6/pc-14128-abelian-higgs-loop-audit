@@ -1,0 +1,49 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 1313,
+      "sha256": "d2273c6ca38e3ce8148bde5c7bf43a01c8ff44c3402cb10b03d7e996ba231734",
+      "stored_as": "archive/README.md"
+    },
+    "problem.json": {
+      "bytes": 2933,
+      "sha256": "6fc6b34015d3e99c783da9c42ebdc7debd0f3ecfee507365139926306e5779f3",
+      "stored_as": "archive/problem.json"
+    },
+    "results_0.json": {
+      "gz_bytes": 236059,
+      "gz_sha256": "af14424d01f2ec3aead4111c2d5b5493085e67d40b08447189bbc1784065569a",
+      "raw_bytes": 4231157,
+      "raw_sha256": "07b1cd900ae7ddba2b92c63389692da798ef9969a2bf153d89b188cd3656eaf5",
+      "stored_as": "archive/results_0.json.gz"
+    },
+    "results_1.json": {
+      "gz_bytes": 326312,
+      "gz_sha256": "8b7faa81129facb2f9b9fd3f0234fd09feee174ee7a47d5b69f98217627e4c40",
+      "raw_bytes": 4237054,
+      "raw_sha256": "3f7a796a494d6eee615da31a5bdc1fb447095e1bdae5ff378b61ff49e83923c0",
+      "stored_as": "archive/results_1.json.gz"
+    },
+    "results_2.json": {
+      "gz_bytes": 313119,
+      "gz_sha256": "f35bdf1bff7413bb494ea76367cf17404a92aa88e08942c97313c18685afc5a3",
+      "raw_bytes": 4285474,
+      "raw_sha256": "fa168d469e96eb36ee9d52b1aee1bb9ee2eaeabbfc2466fb547d20b12b44133f",
+      "stored_as": "archive/results_2.json.gz"
+    },
+    "results_3.json": {
+      "gz_bytes": 365146,
+      "gz_sha256": "788fc71cb9018c9e53873c7cbced95e939c968640f858c79e3524d582cd5e07e",
+      "raw_bytes": 4362669,
+      "raw_sha256": "c6314b1309884acf09bbe52a8af1e9dcab2bcb094e19a170d1a94bb44ead35ad",
+      "stored_as": "archive/results_3.json.gz"
+    },
+    "solve.cpp": {
+      "bytes": 4266,
+      "sha256": "53a190f9b379ad6fe969bc7e9e9e4cbcb6605b81f055ee22fc410f4052fac392",
+      "stored_as": "archive/solve.cpp"
+    }
+  },
+  "problem": "PC-014128",
+  "source_note": "Original solve.cpp, problem.json, README.md, and lossless gzip -9 -n copies of results_0..3.json. Original Slurm script and empty scheduler logs omitted to avoid publishing cluster paths/account metadata."
+}

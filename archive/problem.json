@@ -1,0 +1,51 @@
+{
+  "id": "PC-014128",
+  "no": 14128,
+  "title": "Fraction of network-formed Abelian-Higgs string loops that evolve like long-lived Nambu-Goto loops",
+  "summary": "What fraction of loops from cosmic string networks live long, oscillating like ideal thin strings, and how does this depend on length?",
+  "statement": "Consider the Abelian-Higgs model at critical coupling, where the scalar and vector masses are equal and the string core has a single width r_c. In field-theory simulations of string networks near scaling, closed loops chopped off by the network have so far shrunk and vanished in less than one oscillation period, with lifetimes growing only linearly with their initial length (no more than about a quarter of that length), whereas specially prepared loops move like Nambu-Goto strings, oscillating for many periods, and live for times growing as the square of their length. Determine f_NG, the fraction of network-produced loops that instead follow Nambu-Goto-like evolution, oscillating repeatedly with lifetimes growing quadratically with length so that they survive to radiate gravitationally, or bound it substantially more tightly than the estimate f_NG < 0.1 (95% confidence) inferred from a sample of 31 network loops, none of them long-lived. In particular, establish how this fraction depends on the initial loop length in units of r_c when the length is taken from the simulated range (up to a few thousand core widths) toward cosmological sizes, where even a small population of such loops would dominate the gravitational-wave output of a local-string network.",
+  "field": "cosmology",
+  "sub": "inflation-and-the-early-universe",
+  "also": [
+    "high_energy",
+    "gravitation"
+  ],
+  "tags": [
+    "Abelian\u2013Higgs strings",
+    "scaling networks",
+    "loop lifetimes",
+    "lattice field theory",
+    "gravitational waves"
+  ],
+  "type": "numerical_bound",
+  "status": "partially_resolved",
+  "recently_solved": false,
+  "year": 2021,
+  "evidence": "E3",
+  "tier": "research_frontier",
+  "checked": "2026-12-13",
+  "sources": [
+    {
+      "title": "Loop decay in Abelian-Higgs string networks",
+      "venue": "Phys. Rev. D 104, 043519 (2021)",
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2103.16248",
+      "role": "posed"
+    },
+    {
+      "title": "Decay of Nambu\u2013Goto cosmic string loops via coupling to a massive Kalb\u2013Ramond field",
+      "venue": "The European Physical Journal C",
+      "year": 2025,
+      "url": "https://doi.org/10.1140/epjc/s10052-025-14851-1",
+      "role": "restated as open"
+    }
+  ],
+  "verification": "expert",
+  "settled": [
+    {
+      "text": "The critical-coupling study tracked 69 network loops and found a nearly linear lifetime law over lengths about 200\u20136000 core widths. Its oscillating artificial loops had substantially longer lifetimes.",
+      "url": "https://arxiv.org/abs/2408.02364",
+      "locator": ""
+    }
+  ]
+}

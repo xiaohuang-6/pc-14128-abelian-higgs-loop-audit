@@ -1,0 +1,1176 @@
+{
+  "arxiv_2103_16248": {
+    "citation": "Hindmarsh, Lizarraga, Urio & Urrestilla, Phys. Rev. D 104, 043519 (2021)",
+    "reported_arti_fit_A0075": {
+      "alpha": 0.003,
+      "alpha_err": 0.0003,
+      "beta": 2.16,
+      "beta_err": 0.05
+    },
+    "reported_arti_fit_A01": {
+      "alpha": 0.003,
+      "alpha_err": 0.0004,
+      "beta": 2.22,
+      "beta_err": 0.06
+    },
+    "reported_max_tau_over_L_bound": 0.25,
+    "reported_mean_tau_over_L": 0.14,
+    "reported_std_tau_over_L": 0.04,
+    "reported_v2_artificial": [
+      0.5,
+      0.004
+    ],
+    "reported_v2_network": [
+      0.4,
+      0.04
+    ],
+    "source_sha256": "31ad43b779702c096fa12fac9dae18d04e6aeb1f4adc3c5372476d23eed7d998",
+    "table1_runs": [
+      {
+        "N": 2048,
+        "dx": 0.25,
+        "from_ics": 4,
+        "from_intersection": 0,
+        "inf_strings": 2,
+        "l_phi": 100,
+        "runs": 6,
+        "tex_line": 662
+      },
+      {
+        "N": 2048,
+        "dx": 0.25,
+        "from_ics": 0,
+        "from_intersection": 2,
+        "inf_strings": 3,
+        "l_phi": 50,
+        "runs": 5,
+        "tex_line": 663
+      },
+      {
+        "N": 1024,
+        "dx": 0.25,
+        "from_ics": 3,
+        "from_intersection": 3,
+        "inf_strings": 9,
+        "l_phi": 50,
+        "runs": 15,
+        "tex_line": 664
+      },
+      {
+        "N": 1024,
+        "dx": 0.25,
+        "from_ics": 2,
+        "from_intersection": 6,
+        "inf_strings": 14,
+        "l_phi": 25,
+        "runs": 22,
+        "tex_line": 665
+      },
+      {
+        "N": 1024,
+        "dx": 0.25,
+        "from_ics": 0,
+        "from_intersection": 5,
+        "inf_strings": 5,
+        "l_phi": 15,
+        "runs": 10,
+        "tex_line": 666
+      },
+      {
+        "N": 1024,
+        "dx": 0.125,
+        "from_ics": 0,
+        "from_intersection": 7,
+        "inf_strings": 3,
+        "l_phi": 10,
+        "runs": 10,
+        "tex_line": 667
+      },
+      {
+        "N": 1024,
+        "dx": 0.125,
+        "from_ics": 2,
+        "from_intersection": 0,
+        "inf_strings": 2,
+        "l_phi": 50,
+        "runs": 4,
+        "tex_line": 668
+      },
+      {
+        "N": 1024,
+        "dx": 0.125,
+        "from_ics": 2,
+        "from_intersection": 2,
+        "inf_strings": 0,
+        "l_phi": 25,
+        "runs": 4,
+        "tex_line": 669
+      },
+      {
+        "N": 1024,
+        "dx": 0.125,
+        "from_ics": 1,
+        "from_intersection": 6,
+        "inf_strings": 15,
+        "l_phi": 15,
+        "runs": 22,
+        "tex_line": 670
+      }
+    ],
+    "verbatim_errata": {
+      "N_2028_lines": [
+        685,
+        691
+      ],
+      "line_685_excerpt": "25$), red for ($N=1024$, $\\dx=0.25$) and green for ($N=2028$, $\\dx=0.25$). Different shapes stand for different initial correlation lengths.",
+      "line_691_excerpt": " in the initial conditions. The horizontal dashed line represents the overall mean value of the lifetime, and the shaded region represents the 1-$\\sigma$ band.}"
+    }
+  },
+  "arxiv_2305_08155v2": {
+    "citation": "Ivan Rybak, Eur. Phys. J. C 85, 1121 (2025), doi:10.1140/epjc/s10052-025-14851-1",
+    "source_sha256": "83409222ecd85f1568d3bae9e0b071e50ab120da0affd4d5dbadcd92e9d3c554",
+    "verbatim_errata": {
+      "cusp_line_509": "The best-fit value for the case of $\\psi = \\frac{\\pi}{2}$ is given by $\\Gamma(\\ell) \\approx \\Gamma_0 \\left( \\frac{M}{4 \\pi} \\right)^{-0.53} \\ell^{-0.53}$, where $\\Gamma_0 \\approx 88 $. This radiation emission translates to the following equation describing the loop decay",
+      "cusp_line_512": "\\frac{d \\ell(\\tau)}{d \\tau} \\approx - \\Gamma_0 \\sqrt{M} / \\left(  2 \\sqrt{\\ell(\\tau) \\pi}  \\right)  \\; \\rightarrow \\\\",
+      "cusp_line_513": "\\rightarrow\\; \\ell(\\tau)^{3/2} = \\ell(0)^{3/2} - \\frac{3}{4} \\sqrt{\\frac{M}{\\pi}}  \\Gamma_0 \\tau.",
+      "cusp_line_515_excerpt": "This expression leads to the lifetime of the loop emitting massive gauge radiation as $\\tau^* =  \\frac{4 \\ell^{3/2}}{3 \\Gamma_0} \\sqrt{\\frac{\\pi}{M}} $. Interestingly, this result coincides with the one obtained by studying cusps of Abelian",
+      "cuspless_line_467": "The best-fit value for the case of $\\alpha = \\frac{\\pi}{2}$ is given by $\\Gamma(\\ell) \\approx \\Gamma_0  \\left( \\frac{M}{4 \\pi} \\right)^{-0.98}  \\ell^{-0.98}$, where $\\Gamma_0 \\approx 57 $. Rounding the value, we find that the string loop decays radiating the gauge field according to",
+      "cuspless_line_471": "\\frac{d \\ell(\\tau)}{d \\tau} \\approx - 4 \\pi \\Gamma_0  /  \\left( \\ell(\\tau) M \\right)  \\; \\rightarrow \\\\",
+      "cuspless_line_472": "\\rightarrow \\; \\ell(\\tau)^2 = \\ell(0)^2 - \\frac{8 \\pi}{M} \\Gamma_0 \\tau,",
+      "cuspless_line_475_excerpt": "which means that the lifetime of the oscillating cuspless loop, described by the Nambu-Goto action and emitting massive gauge radiation through its coupling to the Kalb\u2013Ramond field, is given by $\\tau^* = \\frac{ \\ell^2 M }{ 8 \\pi \\Gamma_0} $, i.e. the same pro",
+      "duplicate_label_Fig2_lines": [
+        506,
+        538
+      ],
+      "temporal_gauge_footnote_line_320": "where we used the temporal string gauge\\footnote{In the context of the specified temporal gauge (\\ref{StrGauge}), we observe that the condition $\\dot{X}^2+X^{\\prime , 2} = 0$ may not be satisfied in the presence of a back-reaction.}"
+    }
+  },
+  "arxiv_2408_02364v2": {
+    "citation": "Baeza-Ballesteros, Copeland, Figueroa & Lizarraga, Phys. Rev. D 112, 043540 (2025)",
+    "reported_artificial_fits": {
+      "typeII_A_e3": [
+        33,
+        12
+      ],
+      "typeII_B_e3": [
+        3.4,
+        2.5
+      ],
+      "typeII_C": [
+        47,
+        19
+      ],
+      "typeII_alpha": [
+        1.97,
+        0.07
+      ],
+      "typeII_beta": [
+        2.08,
+        0.13
+      ],
+      "typeI_A_e3": [
+        21,
+        3
+      ],
+      "typeI_B_e3": [
+        5.4,
+        1.0
+      ],
+      "typeI_C": [
+        47,
+        5
+      ],
+      "typeI_alpha": [
+        2.027,
+        0.025
+      ],
+      "typeI_beta": [
+        1.988,
+        0.026
+      ]
+    },
+    "reported_gw_powers": {
+      "L_crit_coeff": [
+        2.8,
+        0.3
+      ],
+      "network_P_GW": [
+        54,
+        16
+      ],
+      "typeI_P_GW": [
+        24.2,
+        1.4
+      ]
+    },
+    "reported_network_fits": {
+      "A": [
+        0.35,
+        0.08
+      ],
+      "B": [
+        0.14,
+        0.04
+      ],
+      "P_part": [
+        7.8,
+        0.3
+      ],
+      "alpha": [
+        0.95,
+        0.03
+      ],
+      "beta": [
+        0.99,
+        0.03
+      ],
+      "c1": [
+        0.247,
+        0.01
+      ],
+      "c2": [
+        3,
+        19
+      ],
+      "d1": [
+        0.129,
+        0.005
+      ],
+      "d2": [
+        -2,
+        17
+      ],
+      "gamma": [
+        0.01,
+        0.03
+      ]
+    },
+    "source_sha256": "54cf2f592be3169de9a30da691216f1e8335f8f1e1f6323977826acb533a9ce9",
+    "table1_artificial_typeI": [
+      {
+        "E_av0": 620.4,
+        "L_B": 126.0,
+        "L_av0": 272.8,
+        "N": 672,
+        "dt_dec": 1902.4,
+        "dx": 0.1875,
+        "tex_line": 615,
+        "v1": 0.6,
+        "v2": 0.6
+      },
+      {
+        "E_av0": 723.0,
+        "L_B": 147.0,
+        "L_av0": 319.9,
+        "N": 784,
+        "dt_dec": 2594.2,
+        "dx": 0.1875,
+        "tex_line": 616,
+        "v1": 0.6,
+        "v2": 0.6
+      },
+      {
+        "E_av0": 819.9,
+        "L_B": 168.0,
+        "L_av0": 361.3,
+        "N": 896,
+        "dt_dec": 3322.4,
+        "dx": 0.1875,
+        "tex_line": 617,
+        "v1": 0.6,
+        "v2": 0.6
+      },
+      {
+        "E_av0": 921.7,
+        "L_B": 189.0,
+        "L_av0": 405.9,
+        "N": 1008,
+        "dt_dec": 4181.5,
+        "dx": 0.1875,
+        "tex_line": 618,
+        "v1": 0.6,
+        "v2": 0.6
+      },
+      {
+        "E_av0": 1029.3,
+        "L_B": 210.0,
+        "L_av0": 451.9,
+        "N": 1120,
+        "dt_dec": 5180.4,
+        "dx": 0.1875,
+        "tex_line": 619,
+        "v1": 0.6,
+        "v2": 0.6
+      },
+      {
+        "E_av0": 408.4,
+        "L_B": 98.0,
+        "L_av0": 181.9,
+        "N": 784,
+        "dt_dec": 794.0,
+        "dx": 0.125,
+        "tex_line": 620,
+        "v1": 0.6,
+        "v2": 0.6
+      },
+      {
+        "E_av0": 540.6,
+        "L_B": 98.0,
+        "L_av0": 239.0,
+        "N": 784,
+        "dt_dec": 1429.9,
+        "dx": 0.125,
+        "tex_line": 621,
+        "v1": 0.6,
+        "v2": 0.6
+      },
+      {
+        "E_av0": 678.3,
+        "L_B": 98.0,
+        "L_av0": 296.6,
+        "N": 784,
+        "dt_dec": 2214.0,
+        "dx": 0.125,
+        "tex_line": 622,
+        "v1": 0.6,
+        "v2": 0.6
+      },
+      {
+        "E_av0": 480.7,
+        "L_B": 126.0,
+        "L_av0": 213.8,
+        "N": 672,
+        "dt_dec": 1088.4,
+        "dx": 0.1875,
+        "tex_line": 623,
+        "v1": 0.3,
+        "v2": 0.6
+      },
+      {
+        "E_av0": 562.1,
+        "L_B": 147.0,
+        "L_av0": 250.9,
+        "N": 784,
+        "dt_dec": 1603.9,
+        "dx": 0.1875,
+        "tex_line": 624,
+        "v1": 0.3,
+        "v2": 0.6
+      },
+      {
+        "E_av0": 643.9,
+        "L_B": 168.0,
+        "L_av0": 286.1,
+        "N": 896,
+        "dt_dec": 2066.4,
+        "dx": 0.1875,
+        "tex_line": 625,
+        "v1": 0.3,
+        "v2": 0.6
+      },
+      {
+        "E_av0": 724.2,
+        "L_B": 189.0,
+        "L_av0": 322.6,
+        "N": 1008,
+        "dt_dec": 2721.3,
+        "dx": 0.1875,
+        "tex_line": 626,
+        "v1": 0.3,
+        "v2": 0.6
+      },
+      {
+        "E_av0": 801.1,
+        "L_B": 210.0,
+        "L_av0": 354.0,
+        "N": 1120,
+        "dt_dec": 3243.2,
+        "dx": 0.1875,
+        "tex_line": 627,
+        "v1": 0.3,
+        "v2": 0.6
+      },
+      {
+        "E_av0": 936.3,
+        "L_B": 252.0,
+        "L_av0": 408.5,
+        "N": 1344,
+        "dt_dec": 4382.9,
+        "dx": 0.1875,
+        "tex_line": 628,
+        "v1": 0.3,
+        "v2": 0.6
+      }
+    ],
+    "table1_artificial_typeII": [
+      {
+        "E_av0": 480.7,
+        "L_B": 126.0,
+        "L_av0": 213.8,
+        "N": 672,
+        "dt_dec": 1088.4,
+        "dx": 0.1875,
+        "tex_line": 634
+      },
+      {
+        "E_av0": 562.1,
+        "L_B": 147.0,
+        "L_av0": 250.9,
+        "N": 784,
+        "dt_dec": 1603.9,
+        "dx": 0.1875,
+        "tex_line": 635
+      },
+      {
+        "E_av0": 643.9,
+        "L_B": 168.0,
+        "L_av0": 286.1,
+        "N": 896,
+        "dt_dec": 2066.4,
+        "dx": 0.1875,
+        "tex_line": 636
+      },
+      {
+        "E_av0": 724.2,
+        "L_B": 189.0,
+        "L_av0": 322.6,
+        "N": 1008,
+        "dt_dec": 2721.3,
+        "dx": 0.1875,
+        "tex_line": 637
+      },
+      {
+        "E_av0": 801.1,
+        "L_B": 210.0,
+        "L_av0": 354.0,
+        "N": 1120,
+        "dt_dec": 3243.2,
+        "dx": 0.1875,
+        "tex_line": 638
+      },
+      {
+        "E_av0": 936.3,
+        "L_B": 252.0,
+        "L_av0": 408.5,
+        "N": 1344,
+        "dt_dec": 4382.9,
+        "dx": 0.1875,
+        "tex_line": 639
+      }
+    ],
+    "table2_network_69": [
+      {
+        "E_str0": 7747.7,
+        "L_0": 4144.3,
+        "L_B": 560.0,
+        "N": 2240,
+        "dt_dec": 874.0,
+        "dx": 0.25,
+        "l_str": 50.0,
+        "tex_line": 651
+      },
+      {
+        "E_str0": 8288.2,
+        "L_0": 4046.3,
+        "L_B": 700.0,
+        "N": 2800,
+        "dt_dec": 959.0,
+        "dx": 0.25,
+        "l_str": 70.0,
+        "tex_line": 652
+      },
+      {
+        "E_str0": 6928.4,
+        "L_0": 3692.7,
+        "L_B": 560.0,
+        "N": 2240,
+        "dt_dec": 1004.0,
+        "dx": 0.25,
+        "l_str": 50.0,
+        "tex_line": 653
+      },
+      {
+        "E_str0": 7201.9,
+        "L_0": 3526.0,
+        "L_B": 560.0,
+        "N": 2240,
+        "dt_dec": 1054.0,
+        "dx": 0.25,
+        "l_str": 50.0,
+        "tex_line": 654
+      },
+      {
+        "E_str0": 6429.5,
+        "L_0": 3399.7,
+        "L_B": 560.0,
+        "N": 2240,
+        "dt_dec": 759.0,
+        "dx": 0.25,
+        "l_str": 50.0,
+        "tex_line": 655
+      },
+      {
+        "E_str0": 6557.8,
+        "L_0": 3320.7,
+        "L_B": 700.0,
+        "N": 2800,
+        "dt_dec": 929.0,
+        "dx": 0.25,
+        "l_str": 70.0,
+        "tex_line": 656
+      },
+      {
+        "E_str0": 6343.7,
+        "L_0": 3320.7,
+        "L_B": 560.0,
+        "N": 2240,
+        "dt_dec": 944.0,
+        "dx": 0.25,
+        "l_str": 50.0,
+        "tex_line": 657
+      },
+      {
+        "E_str0": 6556.6,
+        "L_0": 3293.3,
+        "L_B": 560.0,
+        "N": 2240,
+        "dt_dec": 1114.0,
+        "dx": 0.25,
+        "l_str": 50.0,
+        "tex_line": 658
+      },
+      {
+        "E_str0": 6322.0,
+        "L_0": 3284.3,
+        "L_B": 560.0,
+        "N": 2240,
+        "dt_dec": 939.0,
+        "dx": 0.25,
+        "l_str": 50.0,
+        "tex_line": 659
+      },
+      {
+        "E_str0": 6121.0,
+        "L_0": 3152.0,
+        "L_B": 560.0,
+        "N": 2240,
+        "dt_dec": 769.0,
+        "dx": 0.25,
+        "l_str": 50.0,
+        "tex_line": 660
+      },
+      {
+        "E_str0": 5737.3,
+        "L_0": 2995.0,
+        "L_B": 560.0,
+        "N": 2240,
+        "dt_dec": 749.0,
+        "dx": 0.25,
+        "l_str": 60.0,
+        "tex_line": 661
+      },
+      {
+        "E_str0": 5605.3,
+        "L_0": 2929.7,
+        "L_B": 560.0,
+        "N": 2240,
+        "dt_dec": 749.0,
+        "dx": 0.25,
+        "l_str": 40.0,
+        "tex_line": 662
+      },
+      {
+        "E_str0": 5184.0,
+        "L_0": 2845.7,
+        "L_B": 560.0,
+        "N": 2240,
+        "dt_dec": 619.0,
+        "dx": 0.25,
+        "l_str": 50.0,
+        "tex_line": 663
+      },
+      {
+        "E_str0": 4511.4,
+        "L_0": 2441.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 474.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 664
+      },
+      {
+        "E_str0": 4302.9,
+        "L_0": 2429.3,
+        "L_B": 280.0,
+        "N": 1120,
+        "dt_dec": 497.0,
+        "dx": 0.25,
+        "l_str": 20.0,
+        "tex_line": 665
+      },
+      {
+        "E_str0": 4482.2,
+        "L_0": 2306.0,
+        "L_B": 240.0,
+        "N": 960,
+        "dt_dec": 421.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 666
+      },
+      {
+        "E_str0": 3991.9,
+        "L_0": 2165.0,
+        "L_B": 288.0,
+        "N": 1152,
+        "dt_dec": 454.0,
+        "dx": 0.25,
+        "l_str": 20.0,
+        "tex_line": 667
+      },
+      {
+        "E_str0": 4116.1,
+        "L_0": 2160.0,
+        "L_B": 280.0,
+        "N": 1120,
+        "dt_dec": 377.0,
+        "dx": 0.25,
+        "l_str": 20.0,
+        "tex_line": 668
+      },
+      {
+        "E_str0": 4238.0,
+        "L_0": 2140.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 414.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 669
+      },
+      {
+        "E_str0": 3955.6,
+        "L_0": 2060.0,
+        "L_B": 280.0,
+        "N": 1120,
+        "dt_dec": 393.0,
+        "dx": 0.25,
+        "l_str": 20.0,
+        "tex_line": 670
+      },
+      {
+        "E_str0": 3505.6,
+        "L_0": 1828.0,
+        "L_B": 560.0,
+        "N": 2240,
+        "dt_dec": 514.0,
+        "dx": 0.25,
+        "l_str": 40.0,
+        "tex_line": 671
+      },
+      {
+        "E_str0": 3457.9,
+        "L_0": 1821.7,
+        "L_B": 280.0,
+        "N": 1120,
+        "dt_dec": 443.0,
+        "dx": 0.25,
+        "l_str": 20.0,
+        "tex_line": 672
+      },
+      {
+        "E_str0": 3526.3,
+        "L_0": 1774.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 311.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 673
+      },
+      {
+        "E_str0": 3463.9,
+        "L_0": 1763.0,
+        "L_B": 384.0,
+        "N": 1536,
+        "dt_dec": 430.0,
+        "dx": 0.25,
+        "l_str": 40.0,
+        "tex_line": 674
+      },
+      {
+        "E_str0": 3335.8,
+        "L_0": 1741.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 449.0,
+        "dx": 0.25,
+        "l_str": 10.0,
+        "tex_line": 675
+      },
+      {
+        "E_str0": 3476.7,
+        "L_0": 1738.0,
+        "L_B": 240.0,
+        "N": 960,
+        "dt_dec": 321.0,
+        "dx": 0.25,
+        "l_str": 20.0,
+        "tex_line": 676
+      },
+      {
+        "E_str0": 3289.9,
+        "L_0": 1727.0,
+        "L_B": 240.0,
+        "N": 960,
+        "dt_dec": 380.0,
+        "dx": 0.25,
+        "l_str": 20.0,
+        "tex_line": 677
+      },
+      {
+        "E_str0": 3145.2,
+        "L_0": 1677.7,
+        "L_B": 384.0,
+        "N": 1536,
+        "dt_dec": 373.0,
+        "dx": 0.25,
+        "l_str": 40.0,
+        "tex_line": 678
+      },
+      {
+        "E_str0": 3012.6,
+        "L_0": 1646.0,
+        "L_B": 224.0,
+        "N": 896,
+        "dt_dec": 352.0,
+        "dx": 0.25,
+        "l_str": 12.0,
+        "tex_line": 679
+      },
+      {
+        "E_str0": 3055.4,
+        "L_0": 1624.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 385.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 680
+      },
+      {
+        "E_str0": 3242.7,
+        "L_0": 1593.0,
+        "L_B": 560.0,
+        "N": 2240,
+        "dt_dec": 454.0,
+        "dx": 0.25,
+        "l_str": 50.0,
+        "tex_line": 681
+      },
+      {
+        "E_str0": 2698.9,
+        "L_0": 1503.0,
+        "L_B": 280.0,
+        "N": 1120,
+        "dt_dec": 397.0,
+        "dx": 0.25,
+        "l_str": 20.0,
+        "tex_line": 682
+      },
+      {
+        "E_str0": 2914.1,
+        "L_0": 1476.0,
+        "L_B": 224.0,
+        "N": 896,
+        "dt_dec": 332.0,
+        "dx": 0.25,
+        "l_str": 12.0,
+        "tex_line": 683
+      },
+      {
+        "E_str0": 2788.8,
+        "L_0": 1436.3,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 343.0,
+        "dx": 0.25,
+        "l_str": 10.0,
+        "tex_line": 684
+      },
+      {
+        "E_str0": 2588.0,
+        "L_0": 1346.7,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 440.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 685
+      },
+      {
+        "E_str0": 2458.9,
+        "L_0": 1297.3,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 252.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 691
+      },
+      {
+        "E_str0": 2282.3,
+        "L_0": 1289.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 304.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 692
+      },
+      {
+        "E_str0": 2299.2,
+        "L_0": 1224.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 330.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 693
+      },
+      {
+        "E_str0": 2222.1,
+        "L_0": 1183.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 337.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 694
+      },
+      {
+        "E_str0": 2327.6,
+        "L_0": 1181.3,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 359.0,
+        "dx": 0.25,
+        "l_str": 10.0,
+        "tex_line": 695
+      },
+      {
+        "E_str0": 2289.3,
+        "L_0": 1181.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 358.0,
+        "dx": 0.25,
+        "l_str": 10.0,
+        "tex_line": 696
+      },
+      {
+        "E_str0": 2226.1,
+        "L_0": 1117.7,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 362.0,
+        "dx": 0.25,
+        "l_str": 10.0,
+        "tex_line": 697
+      },
+      {
+        "E_str0": 2068.8,
+        "L_0": 1054.7,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 262.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 698
+      },
+      {
+        "E_str0": 2075.0,
+        "L_0": 1053.0,
+        "L_B": 224.0,
+        "N": 896,
+        "dt_dec": 217.0,
+        "dx": 0.25,
+        "l_str": 12.0,
+        "tex_line": 699
+      },
+      {
+        "E_str0": 2027.1,
+        "L_0": 1020.7,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 277.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 700
+      },
+      {
+        "E_str0": 2032.9,
+        "L_0": 1019.0,
+        "L_B": 128.0,
+        "N": 512,
+        "dt_dec": 213.0,
+        "dx": 0.25,
+        "l_str": 8.0,
+        "tex_line": 701
+      },
+      {
+        "E_str0": 1993.2,
+        "L_0": 1007.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 369.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 702
+      },
+      {
+        "E_str0": 1929.4,
+        "L_0": 992.0,
+        "L_B": 224.0,
+        "N": 896,
+        "dt_dec": 278.0,
+        "dx": 0.25,
+        "l_str": 12.0,
+        "tex_line": 703
+      },
+      {
+        "E_str0": 2130.6,
+        "L_0": 979.3,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 266.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 704
+      },
+      {
+        "E_str0": 1779.3,
+        "L_0": 922.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 273.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 705
+      },
+      {
+        "E_str0": 1582.0,
+        "L_0": 920.0,
+        "L_B": 224.0,
+        "N": 896,
+        "dt_dec": 252.0,
+        "dx": 0.25,
+        "l_str": 12.0,
+        "tex_line": 706
+      },
+      {
+        "E_str0": 1821.4,
+        "L_0": 874.7,
+        "L_B": 280.0,
+        "N": 1120,
+        "dt_dec": 223.0,
+        "dx": 0.25,
+        "l_str": 20.0,
+        "tex_line": 707
+      },
+      {
+        "E_str0": 1622.7,
+        "L_0": 848.3,
+        "L_B": 128.0,
+        "N": 512,
+        "dt_dec": 209.0,
+        "dx": 0.25,
+        "l_str": 10.0,
+        "tex_line": 708
+      },
+      {
+        "E_str0": 1655.0,
+        "L_0": 817.3,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 217.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 709
+      },
+      {
+        "E_str0": 1554.3,
+        "L_0": 793.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 273.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 710
+      },
+      {
+        "E_str0": 1573.9,
+        "L_0": 776.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 205.0,
+        "dx": 0.25,
+        "l_str": 10.0,
+        "tex_line": 711
+      },
+      {
+        "E_str0": 1748.0,
+        "L_0": 759.0,
+        "L_B": 240.0,
+        "N": 960,
+        "dt_dec": 196.0,
+        "dx": 0.25,
+        "l_str": 20.0,
+        "tex_line": 712
+      },
+      {
+        "E_str0": 1424.6,
+        "L_0": 704.7,
+        "L_B": 128.0,
+        "N": 512,
+        "dt_dec": 175.0,
+        "dx": 0.25,
+        "l_str": 12.0,
+        "tex_line": 713
+      },
+      {
+        "E_str0": 1340.3,
+        "L_0": 689.0,
+        "L_B": 256.0,
+        "N": 1024,
+        "dt_dec": 200.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 714
+      },
+      {
+        "E_str0": 1280.5,
+        "L_0": 684.7,
+        "L_B": 128.0,
+        "N": 512,
+        "dt_dec": 164.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 715
+      },
+      {
+        "E_str0": 1305.9,
+        "L_0": 633.7,
+        "L_B": 128.0,
+        "N": 512,
+        "dt_dec": 139.0,
+        "dx": 0.25,
+        "l_str": 10.0,
+        "tex_line": 716
+      },
+      {
+        "E_str0": 1163.0,
+        "L_0": 614.7,
+        "L_B": 128.0,
+        "N": 512,
+        "dt_dec": 147.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 717
+      },
+      {
+        "E_str0": 1213.8,
+        "L_0": 612.0,
+        "L_B": 128.0,
+        "N": 512,
+        "dt_dec": 146.0,
+        "dx": 0.25,
+        "l_str": 12.0,
+        "tex_line": 718
+      },
+      {
+        "E_str0": 1244.7,
+        "L_0": 607.8,
+        "L_B": 160.0,
+        "N": 1280,
+        "dt_dec": 181.0,
+        "dx": 0.125,
+        "l_str": 20.0,
+        "tex_line": 719
+      },
+      {
+        "E_str0": 1118.3,
+        "L_0": 551.7,
+        "L_B": 128.0,
+        "N": 512,
+        "dt_dec": 142.0,
+        "dx": 0.25,
+        "l_str": 12.0,
+        "tex_line": 720
+      },
+      {
+        "E_str0": 986.8,
+        "L_0": 455.7,
+        "L_B": 384.0,
+        "N": 1536,
+        "dt_dec": 134.0,
+        "dx": 0.25,
+        "l_str": 40.0,
+        "tex_line": 721
+      },
+      {
+        "E_str0": 843.6,
+        "L_0": 432.3,
+        "L_B": 128.0,
+        "N": 512,
+        "dt_dec": 127.0,
+        "dx": 0.25,
+        "l_str": 15.0,
+        "tex_line": 722
+      },
+      {
+        "E_str0": 508.7,
+        "L_0": 226.3,
+        "L_B": 128.0,
+        "N": 512,
+        "dt_dec": 60.0,
+        "dx": 0.25,
+        "l_str": 8.0,
+        "tex_line": 723
+      },
+      {
+        "E_str0": 452.3,
+        "L_0": 201.3,
+        "L_B": 128.0,
+        "N": 512,
+        "dt_dec": 40.0,
+        "dx": 0.25,
+        "l_str": 12.0,
+        "tex_line": 724
+      }
+    ],
+    "verbatim_errata": {
+      "lorentz_gamma_line_266": "with $s_1=\\sin\\alpha_1$, $c_1=\\cos\\alpha_1$ and $\\gamma_1=(1-v_1^2)^{1/2}$. Here $(x^\\prime,y^\\prime)$ are the coordinates in the rest frame of the string and $(t,x,y)$ are the coordinates in the boosted frame, related by",
+      "ratio_line_555": "\\displaystyle{54\\pm16\\over 7.8 \\pm0.3}\\left({v\\over m_\\text{p}}\\right)^2 &\\hspace*{-5mm}\\,,",
+      "ratio_line_573": "$L/r_\\text{c} \\lesssim 6000$. We observe no indication that this should change for longer loops. GW emission in this case, is suppressed compared to particle production as $P_{\\rm GW}/P_{\\rm part} \\simeq 5\\cdot(v/m_p)^2 \\ll 1$. If we saturate the CMB bound $v \\lesssim v_{\\rm CMB} = 10^{-3}m_\\text{p}$, it is at most as ",
+      "ratio_line_587": "Assuming the linear fit to the decay of the loops, we obtain that loops will decay a factor $ P_{\\rm part}/P_{\\rm GW} \\sim 10^6 \\cdot (v/v_{\\rm CMB})^{-2}$ faster than based solely on GW emission. This will reduce substantially the number of loops available at any moment in cosmic history, suppressing",
+      "typeII_lines_634_639_verbatim": [
+        "126 & 672 & 0.1875 & 213.8 & 480.7 & 1088.4 \\\\",
+        "147 & 784 & 0.1875 & 250.9 & 562.1 & 1603.9 \\\\",
+        "168 & 896 & 0.1875 & 286.1 & 643.9 & 2066.4 \\\\",
+        "189 & 1008 & 0.1875 & 322.6 & 724.2 & 2721.3 \\\\",
+        "210 & 1120 & 0.1875 & 354.0 & 801.1 & 3243.2 \\\\",
+        "252 & 1344 & 0.1875 & 408.5 & 936.3 & 4382.9 \\\\  \\hline"
+      ],
+      "typeI_last6_lines_623_628_verbatim": [
+        "0.3 & 0.6 & 126 & 672 & 0.1875 & 213.8 & 480.7 & 1088.4 \\\\",
+        "0.3 & 0.6 & 147 & 784 & 0.1875 & 250.9 & 562.1 & 1603.9 \\\\",
+        "0.3 & 0.6 & 168 & 896 & 0.1875 & 286.1 & 643.9 & 2066.4 \\\\",
+        "0.3 & 0.6 & 189 & 1008 & 0.1875 & 322.6 & 724.2 & 2721.3 \\\\",
+        "0.3 & 0.6 & 210 & 1120 & 0.1875 & 354.0 & 801.1 & 3243.2 \\\\",
+        "0.3 & 0.6 & 252 & 1344 & 0.1875 & 408.5 & 936.3 & 4382.9 \\\\ \\hline"
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{"step": 1, "phase": "preflight", "action": "duplicate_check", "result": "open issue #8344 by Schuture (needs-review, no-checker); zero xiaohuang-6 duplicates; no accepted solution"}
+{"step": 2, "phase": "literature", "action": "primary_sources_fetched", "sources": ["arXiv:2103.16248", "arXiv:2408.02364v2", "arXiv:2305.08155v2"], "result": "full LaTeX sources parsed programmatically"}
+{"step": 3, "phase": "audit", "action": "archive_inspection", "result": "identified CRN seed bug, unguarded RUNS env SIGSEGV, conflated TP+FP, unused var m, setprecision(9) truncation, and misleading ideal bound"}
+{"step": 4, "phase": "theory", "action": "derive_theorems_1_2_3", "result": "proved Thm 1 symmetry invariance p_slow=(1/2)Phi(ln(5/2)/0.6), Thm 2 power-law vacuousness p_vac(L_cos), Thm 3 GW-energy dominance crossover f_NG_E*(G mu)"}
+{"step": 5, "phase": "repair", "action": "write_iso_cpp17_solver", "result": "solve_fixed.cpp.gz with replay and independent SplitMix64 modes, full confusion matrix, CLI guards, -expm1 formula"}
+{"step": 6, "phase": "compute", "action": "slurm_cpu_build_and_replay", "result": "131072 rows (72089600 loops) replayed with 0 mismatches; 90-dps Arb diff <= 2.729e-100; 6/6 Type II copy-paste confirmed; SymPy M and 1/M inversions confirmed"}
+{"step": 7, "phase": "self_audit", "action": "fix_script_and_json_details", "result": "fixed flint .inv() and .mid().str(), scrubbed compiler warning path prefix, corrected prose fit note, aligned SymPy verify strings"}
+{"step": 8, "phase": "verify", "action": "slurm_cpu_verify_tamper_clone", "result": "verify.sh x2 byte-identical to check_output.txt; 16/16 tamper rejected; fresh remote clean-clone replay byte-identical; LEAK_HITS=0; PYC_COUNT=0"}
