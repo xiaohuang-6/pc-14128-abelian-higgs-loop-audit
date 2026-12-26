@@ -13,11 +13,12 @@
   "lit_2408_dt_gt_025L": "35/69",
   "lit_2408_typeII_copypaste_rows": 6,
   "lit_2408_welch_p_vs_2103": "6.968e-19",
-  "lit_rybak_eq512_ratio": "M",
-  "lit_rybak_eq515_ratio": "1/M",
+  "lit_rybak_eq512_ratio": "M/(4*pi)",
+  "lit_rybak_eq515_ratio": "4*pi/M",
   "orig_missing_runs_rc": -11,
+  "prior_work": "#8344",
   "problem": "PC-014128",
-  "tamper_tests_rejected": "16/16",
+  "tamper_tests_rejected": "18/18",
   "thm1_eff95_N100": "0.063019097",
   "thm1_eff95_N1000": "0.0063872031",
   "thm1_max_arb_ub": "2.729e-100",
@@ -28,7 +29,8 @@
   "thm2_p_vac_1e20": "0.08207891",
   "thm2_pooled_0_100_cp95": "0.029513",
   "thm2_single_0_69_cp95": "0.042487",
-  "thm3_Nreq_gmu1e7_ideal": 540898,
+  "thm3_Nreq_gmu1e7_eff468": 1154985,
+  "thm3_Nreq_gmu1e7_ideal": 540901,
   "thm3_f_star_gmu1e10": "5.5384615e-9",
-  "thm3_f_star_gmu1e7": "5.5384309e-6"
+  "thm3_f_star_gmu1e7": "5.5384002e-6"
 }

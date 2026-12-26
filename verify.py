@@ -237,6 +237,19 @@ def verify_root(root: Path, quiet: bool = False) -> dict:
     assert int(np.sum(L0 > LB)) == 69 and t23["arxiv_2408_table2_network_audit"]["count_L0_gt_LB"] == 69
     assert int(np.sum(dT / L0 > 0.25)) == t23["arxiv_2408_table2_network_audit"]["count_dt_over_L0_gt_025"]
     assert abs(float((dT / L0).mean()) - t23["arxiv_2408_table2_network_audit"]["dt_over_L0_mean"]) < 1e-10
+    # Verify fit-method dependence of gamma on L_0/r_c <= 3000 (n=50)
+    m3k = L_rc <= 3000.0
+    assert int(m3k.sum()) == 50
+    g_log_3k = (
+        stats.linregress(np.log(L0[m3k]), np.log(dT[m3k])).slope
+        * (1.0 - stats.linregress(np.log(E0[m3k]), np.log(dT[m3k])).slope)
+        / stats.linregress(np.log(E0[m3k]), np.log(dT[m3k])).slope
+    )
+    aL_nls = optimize.curve_fit(lambda xv, A, a: A * np.power(xv, a), L0[m3k], dT[m3k], p0=[0.35, 0.95])[0][1]
+    aE_nls = optimize.curve_fit(lambda xv, A, a: A * np.power(xv, a), E0[m3k], dT[m3k], p0=[0.14, 0.99])[0][1]
+    g_nls_3k = float(aL_nls * (1.0 - aE_nls) / aE_nls)
+    assert abs(g_log_3k - t23["arxiv_2408_table2_network_audit"]["gamma_le_3000_rc"]) < 1e-10
+    assert abs(g_nls_3k - t23["arxiv_2408_table2_network_audit"]["gamma_le_3000_rc_lin_nls"]) < 1e-8
 
     # Theorem 2: Clopper-Pearson + Beta-Binomial spot check + exact p_vac residual
     th2 = t23["theorem2_bounds"]
@@ -273,29 +286,39 @@ def verify_root(root: Path, quiet: bool = False) -> dict:
     bb10 = next(x for x in th2["hierarchical_beta_binomial_new_campaign_95"] if x["kappa"] == "10.0")
     assert abs(bb10["posterior_95_new_campaign"] - q10) < 1e-9, "Beta-Binomial kappa=10 mismatch"
 
-    # Theorem 3: exact GW-energy dominance threshold
+    # Theorem 3: exact GW-energy dominance crossover f > (1-f)*r/(1+r) <=> f > r/(1+2r)
+    f_sym, r_sym = sp.symbols("f r", positive=True)
+    f_cross_sym = sp.simplify(sp.solve(sp.Eq(f_sym, (1 - f_sym) * r_sym / (1 + r_sym)), f_sym)[0])
+    assert f_cross_sym == r_sym / (1 + 2 * r_sym), f"bad crossover algebra: {f_cross_sym}"
     r_coeff = mp.mpf("54") / mp.mpf("7.8") * 8
     for gmu_str, rec in t23["theorem3_gw_dominance"]["f_NG_E_star_table"].items():
         r_ah = r_coeff * mp.mpf(gmu_str)
-        f_star = r_ah / (1 + r_ah)
-        assert abs(mp.mpf(rec["f_NG_E_star"]) - f_star) < mp.mpf("1e-12") or abs(mp.mpf(rec["f_NG_E_star"]) - f_star) / f_star < mp.mpf("1e-7"), f"f_star mismatch at {gmu_str}"
+        f_star = r_ah / (1 + 2 * r_ah)
+        f_suff = r_ah / (1 + r_ah)
+        assert abs(mp.mpf(rec["f_NG_E_star"]) - f_star) / f_star < mp.mpf("2e-7"), f"f_star mismatch at {gmu_str}: {rec['f_NG_E_star']} vs {mp.nstr(f_star, 10)}"
+        assert abs(mp.mpf(rec["f_NG_E_suff_r_over_1pr"]) - f_suff) / f_suff < mp.mpf("2e-7"), f"f_suff mismatch at {gmu_str}"
         n_req = int(mp.ceil(mp.log(mp.mpf("0.05")) / mp.log(1 - f_star)))
-        assert rec["N_req_95_CL_ideal"] == n_req, f"N_req mismatch at {gmu_str}"
+        n_req_eff = int(mp.ceil(mp.log(mp.mpf("0.05")) / mp.log(1 - p_slow * f_star)))
+        assert rec["N_req_95_CL_ideal"] == n_req, f"N_req mismatch at {gmu_str}: {rec['N_req_95_CL_ideal']} vs {n_req}"
+        assert rec["N_req_95_CL_eff468"] == n_req_eff, f"N_req_eff mismatch at {gmu_str}: {rec['N_req_95_CL_eff468']} vs {n_req_eff}"
 
-    # Rybak (2025) 2305.08155v2 SymPy dimensional check
+    # Rybak (2025) 2305.08155v2 SymPy dimensional & algebraic check (from Gamma = Gamma0 (M/(4pi))^(-1/2) ell^(-1/2), d ell/d tau = -Gamma)
     M_s, L_s, t_s, G0_s, m_unit = sp.symbols("M ell tau Gamma_0 m_mass", positive=True)
     dims = {M_s: m_unit, L_s: m_unit**(-1), t_s: m_unit**(-1), G0_s: sp.Integer(1)}
+    g_paper = G0_s * (M_s / (4 * sp.pi))**(-sp.Rational(1, 2)) * L_s**(-sp.Rational(1, 2))
     e512_p = -G0_s * sp.sqrt(M_s) / (2 * sp.sqrt(L_s * sp.pi))
-    e512_c = -G0_s / (2 * sp.sqrt(sp.pi * M_s * L_s))
+    e512_c = sp.simplify(-g_paper)
     e515_p = 4 * L_s**sp.Rational(3, 2) / (3 * G0_s) * sp.sqrt(sp.pi / M_s)
-    e515_c = 4 * L_s**sp.Rational(3, 2) / (3 * G0_s) * sp.sqrt(sp.pi * M_s)
+    e515_c = sp.simplify(sp.integrate(1 / g_paper, (L_s, 0, L_s)))
     ryb = t23["rybak_2305_08155v2_sympy_dim_audit"]
-    assert str(sp.simplify(e512_p / e512_c)) == ryb["eq512_printed_over_correct_ratio"] == "M"
-    assert str(sp.simplify(e515_p / e515_c)) == ryb["eq515_printed_over_correct_ratio"] == "1/M"
+    assert str(e512_c) == ryb["eq512_correct_expr"] == "-2*sqrt(pi)*Gamma_0/(sqrt(M)*sqrt(ell))"
+    assert str(e515_c) == ryb["eq515_correct_expr"] == "sqrt(M)*ell**(3/2)/(3*sqrt(pi)*Gamma_0)"
+    assert str(sp.simplify(e512_p / e512_c)) == ryb["eq512_printed_over_correct_ratio"] == "M/(4*pi)"
+    assert str(sp.simplify(e515_p / e515_c)) == ryb["eq515_printed_over_correct_ratio"] == "4*pi/M"
     assert str(sp.simplify(e512_p.subs(dims))) == ryb["eq512_printed_dim"] == "-m_mass/(2*sqrt(pi))"
-    assert str(sp.simplify(e512_c.subs(dims))) == ryb["eq512_correct_dim"] == "-1/(2*sqrt(pi))"
+    assert str(sp.simplify(e512_c.subs(dims))) == ryb["eq512_correct_dim"] == "-2*sqrt(pi)"
     assert str(sp.simplify(e515_p.subs(dims))) == ryb["eq515_printed_dim"] == "4*sqrt(pi)/(3*m_mass**2)"
-    assert str(sp.simplify(e515_c.subs(dims))) == ryb["eq515_correct_dim"] == "4*sqrt(pi)/(3*m_mass)"
+    assert str(sp.simplify(e515_c.subs(dims))) == ryb["eq515_correct_dim"] == "1/(3*sqrt(pi)*m_mass)"
     log(f"THEOREMS_2_3_LIT_OK max_pvac_res={mp.nstr(max_pvac_res, 4)}")
 
     # 5. Summary JSON exact match
@@ -327,12 +350,14 @@ def verify_root(root: Path, quiet: bool = False) -> dict:
         "thm2_bb_kappa10_95": f"{bb10['posterior_95_new_campaign']:.6f}",
         "thm2_p_vac_1e10": th2["power_law_vacuousness_and_envelopes"]["1e10"]["p_vac_ideal_pdet1"][:10],
         "thm2_p_vac_1e20": th2["power_law_vacuousness_and_envelopes"]["1e20"]["p_vac_ideal_pdet1"][:10],
+        "prior_work": "#8344",
         "thm3_f_star_gmu1e7": t23["theorem3_gw_dominance"]["f_NG_E_star_table"]["1e-7"]["f_NG_E_star"],
         "thm3_Nreq_gmu1e7_ideal": t23["theorem3_gw_dominance"]["f_NG_E_star_table"]["1e-7"]["N_req_95_CL_ideal"],
+        "thm3_Nreq_gmu1e7_eff468": t23["theorem3_gw_dominance"]["f_NG_E_star_table"]["1e-7"]["N_req_95_CL_eff468"],
         "thm3_f_star_gmu1e10": t23["theorem3_gw_dominance"]["f_NG_E_star_table"]["1e-10"]["f_NG_E_star"],
         "lit_rybak_eq512_ratio": ryb["eq512_printed_over_correct_ratio"],
         "lit_rybak_eq515_ratio": ryb["eq515_printed_over_correct_ratio"],
-        "tamper_tests_rejected": "16/16",
+        "tamper_tests_rejected": "18/18",
     }
     assert summary == expected_summary, f"summary mismatch:\ngot={summary}\nexp={expected_summary}"
     log("SUMMARY_JSON=" + json.dumps(summary, sort_keys=True))
@@ -374,9 +399,11 @@ def run_tamper_suite(root: Path) -> None:
         ("11_lit_2408_typeII_row_mut", lambda d: mutate_json(d / "data" / "literature_tables.json", lambda j: j["arxiv_2408_02364v2"]["table1_artificial_typeII"][0].__setitem__("dt_dec", 999.0))),
         ("12_lit_2408_net_L0_mut", lambda d: mutate_json(d / "data" / "literature_tables.json", lambda j: j["arxiv_2408_02364v2"]["table2_network_69"][0].__setitem__("L_0", 4200.0))),
         ("13_thm2_pvac_1e10_mut", lambda d: mutate_json(d / "data" / "theorems_2_3_and_lit_audit.json", lambda j: j["theorem2_bounds"]["power_law_vacuousness_and_envelopes"]["1e10"].__setitem__("p_vac_ideal_pdet1", "0.25000000000000"))),
-        ("14_thm3_fstar_mut", lambda d: mutate_json(d / "data" / "theorems_2_3_and_lit_audit.json", lambda j: j["theorem3_gw_dominance"]["f_NG_E_star_table"]["1e-7"].__setitem__("f_NG_E_star", "0.001000"))),
-        ("15_rybak_dim_ratio_mut", lambda d: mutate_json(d / "data" / "theorems_2_3_and_lit_audit.json", lambda j: j["rybak_2305_08155v2_sympy_dim_audit"].__setitem__("eq512_printed_over_correct_ratio", "1"))),
+        ("14_thm3_old_r_over_1pr_fstar", lambda d: mutate_json(d / "data" / "theorems_2_3_and_lit_audit.json", lambda j: j["theorem3_gw_dominance"]["f_NG_E_star_table"]["1e-7"].__setitem__("f_NG_E_star", "5.5384309e-6"))),
+        ("15_rybak_old_4pi_eq512_ratio", lambda d: mutate_json(d / "data" / "theorems_2_3_and_lit_audit.json", lambda j: j["rybak_2305_08155v2_sympy_dim_audit"].__setitem__("eq512_printed_over_correct_ratio", "M"))),
         ("16_summary_tamper_mut", lambda d: mutate_json(d / "summary.json", lambda j: j.__setitem__("archived_rows", 131071))),
+        ("17_rybak_old_4pi_eq515_ratio", lambda d: mutate_json(d / "data" / "theorems_2_3_and_lit_audit.json", lambda j: j["rybak_2305_08155v2_sympy_dim_audit"].__setitem__("eq515_printed_over_correct_ratio", "1/M"))),
+        ("18_thm3_old_Nreq_540898", lambda d: mutate_json(d / "data" / "theorems_2_3_and_lit_audit.json", lambda j: j["theorem3_gw_dominance"]["f_NG_E_star_table"]["1e-7"].__setitem__("N_req_95_CL_ideal", 540898))),
     ]
 
     rejected = 0

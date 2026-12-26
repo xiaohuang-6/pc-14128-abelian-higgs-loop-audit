@@ -61,13 +61,17 @@
     "count_dt_gt_075_LB": 66,
     "count_dt_gt_LB": 55,
     "count_dt_over_L0_gt_025": 35,
+    "direct_P_exp_le_3000_lin_nls": -0.0059925756244686365,
+    "direct_P_slope_le_3000_loglog": -0.004103535058613992,
     "dt_over_L0_max": 0.36643495531281034,
     "dt_over_L0_mean": 0.2524708309002637,
     "dt_over_L0_min": 0.17453703703703705,
     "dt_over_L0_std": 0.0424005821761232,
     "dt_over_LB_max": 1.9892857142857143,
     "gamma_all69": 0.011859630787603428,
+    "gamma_le_3000_method_note": "Fit-method dependent on the n=50 subset (L_0/r_c <= 3000): 0.0076 (log-log OLS) vs 0.1712 (linear-space NLS); not claimed as an erratum.",
     "gamma_le_3000_rc": 0.007552484649121065,
+    "gamma_le_3000_rc_lin_nls": 0.1712337128710902,
     "lin_E": {
       "d1": 0.12906870152327338,
       "d1_err": 0.004795245968136681,
@@ -88,11 +92,35 @@
       "exp": 0.9877113368224018,
       "exp_err": 0.03231142078333804
     },
+    "pow_E_le_3000_lin_nls": {
+      "coeff": 0.5107644906409212,
+      "coeff_err": 0.27522609224591726,
+      "exp": 0.8235488570196788,
+      "exp_err": 0.06863456561969235
+    },
+    "pow_E_le_3000_loglog": {
+      "coeff": 0.1371838753234665,
+      "coeff_err": 0.052914587874729385,
+      "exp": 0.9920386185831437,
+      "exp_err": 0.05078099832584925
+    },
     "pow_L": {
       "coeff": 0.34872871832688657,
       "coeff_err": 0.07733799678618733,
       "exp": 0.9532275081636108,
       "exp_err": 0.030653080874905553
+    },
+    "pow_L_le_3000_lin_nls": {
+      "coeff": 1.0512324253914629,
+      "coeff_err": 0.48521435782886124,
+      "exp": 0.7991975916752747,
+      "exp_err": 0.06417045926512321
+    },
+    "pow_L_le_3000_loglog": {
+      "coeff": 0.38160984607713305,
+      "coeff_err": 0.11829328184557704,
+      "exp": 0.941087487947907,
+      "exp_err": 0.04477864911063309
     },
     "welch_vs_2103_mean_ratio": {
       "df": 61.06849360509474,
@@ -104,22 +132,26 @@
   },
   "rybak_2305_08155v2_sympy_dim_audit": {
     "Gamma_rounded_dim": "2*sqrt(pi)",
+    "Gamma_rounded_expr": "2*sqrt(pi)*Gamma_0/(sqrt(M)*sqrt(ell))",
     "compare_2408_typeI_M_tau_coeff": 0.0148492424049175,
     "dL_dt_required_dim": "1",
     "eq471_cuspless_printed_vs_mu_pi_eta2": {
       "Gamma_rounded": "4*pi*Gamma_0/(M*ell)",
       "eq471_printed": "4*pi*Gamma_0/(M*ell)",
       "if_mu0_equals_pi_eta2": "4*Gamma_0/(M*ell)",
-      "note": "Differs by factor pi unless mu0=eta^2; compare eq509->512 where dividing 2*sqrt(pi)*Gamma_0/sqrt(M*ell) by 4*pi gives Gamma_0/(2*sqrt(pi*M*ell))."
+      "note": "With mu_0 = eta^2 (i.e. d ell/d tau = -Gamma), eq471 matches Gamma_rounded directly; only if mu_0 = pi*eta^2 does it differ by factor pi."
     },
     "eq472_if_mu_pi_eta2_coeff": 0.0021929824561403508,
     "eq472_tau_star_in_M_units_coeff": 0.0006980479960170849,
-    "eq512_correct_dim": "-1/(2*sqrt(pi))",
+    "eq512_correct_dim": "-2*sqrt(pi)",
+    "eq512_correct_expr": "-2*sqrt(pi)*Gamma_0/(sqrt(M)*sqrt(ell))",
     "eq512_printed_dim": "-m_mass/(2*sqrt(pi))",
-    "eq512_printed_over_correct_ratio": "M",
-    "eq515_correct_dim": "4*sqrt(pi)/(3*m_mass)",
+    "eq512_printed_over_correct_ratio": "M/(4*pi)",
+    "eq515_correct_dim": "1/(3*sqrt(pi)*m_mass)",
+    "eq515_correct_expr": "sqrt(M)*ell**(3/2)/(3*sqrt(pi)*Gamma_0)",
     "eq515_printed_dim": "4*sqrt(pi)/(3*m_mass**2)",
-    "eq515_printed_over_correct_ratio": "1/M",
+    "eq515_printed_over_correct_ratio": "4*pi/M",
+    "slip_diagnosis": "Printed Eqs. (512-513, 515) flip the exponent sign of M/(4*pi) from -1/2 to +1/2, introducing factor M/(4*pi) in d ell/d tau and 4*pi/M in tau*.",
     "tau_star_required_dim": "1/m_mass"
   },
   "theorem2_bounds": {
@@ -257,46 +289,53 @@
     "P_GW_over_P_part_network_coeff_Gmu": 55.38461538461539,
     "P_GW_over_P_part_network_coeff_vmp2": 6.923076923076923,
     "P_GW_over_P_part_network_err_vmp2": 2.06849194649935,
+    "crossover_condition": "f > (1 - f) * r / (1 + r) <=> f > r / (1 + 2*r)",
     "f_NG_E_star_table": {
       "1e-10": {
-        "N_req_95_CL_eff468": 1154973294,
-        "N_req_95_CL_ideal": 540896107,
+        "N_req_95_CL_eff468": 1154973300,
+        "N_req_95_CL_ideal": 540896110,
         "f_NG_E_star": "5.5384615e-9",
+        "f_NG_E_suff_r_over_1pr": "5.5384615e-9",
         "r_AH_GW_to_part": "5.5384615e-9",
         "ratio_to_100_loops_ideal": "5.40896e+6"
       },
       "1e-11": {
-        "N_req_95_CL_eff468": 11549732889,
-        "N_req_95_CL_ideal": 5408961051,
+        "N_req_95_CL_eff468": 11549732895,
+        "N_req_95_CL_ideal": 5408961054,
         "f_NG_E_star": "5.5384615e-10",
+        "f_NG_E_suff_r_over_1pr": "5.5384615e-10",
         "r_AH_GW_to_part": "5.5384615e-10",
         "ratio_to_100_loops_ideal": "5.40896e+7"
       },
       "1e-12": {
-        "N_req_95_CL_eff468": 115497328841,
-        "N_req_95_CL_ideal": 54089610497,
+        "N_req_95_CL_eff468": 115497328847,
+        "N_req_95_CL_ideal": 54089610500,
         "f_NG_E_star": "5.5384615e-11",
+        "f_NG_E_suff_r_over_1pr": "5.5384615e-11",
         "r_AH_GW_to_part": "5.5384615e-11",
         "ratio_to_100_loops_ideal": "5.40896e+8"
       },
       "1e-7": {
-        "N_req_95_CL_eff468": 1154979,
-        "N_req_95_CL_ideal": 540898,
-        "f_NG_E_star": "5.5384309e-6",
+        "N_req_95_CL_eff468": 1154985,
+        "N_req_95_CL_ideal": 540901,
+        "f_NG_E_star": "5.5384002e-6",
+        "f_NG_E_suff_r_over_1pr": "5.5384309e-6",
         "r_AH_GW_to_part": "5.5384615e-6",
-        "ratio_to_100_loops_ideal": "5408.98"
+        "ratio_to_100_loops_ideal": "5409.01"
       },
       "1e-8": {
-        "N_req_95_CL_eff468": 11549738,
-        "N_req_95_CL_ideal": 5408963,
-        "f_NG_E_star": "5.5384585e-7",
+        "N_req_95_CL_eff468": 11549745,
+        "N_req_95_CL_ideal": 5408966,
+        "f_NG_E_star": "5.5384554e-7",
+        "f_NG_E_suff_r_over_1pr": "5.5384585e-7",
         "r_AH_GW_to_part": "5.5384615e-7",
-        "ratio_to_100_loops_ideal": "54089.6"
+        "ratio_to_100_loops_ideal": "54089.7"
       },
       "1e-9": {
-        "N_req_95_CL_eff468": 115497334,
-        "N_req_95_CL_ideal": 54089612,
-        "f_NG_E_star": "5.5384612e-8",
+        "N_req_95_CL_eff468": 115497341,
+        "N_req_95_CL_ideal": 54089615,
+        "f_NG_E_star": "5.5384609e-8",
+        "f_NG_E_suff_r_over_1pr": "5.5384612e-8",
         "r_AH_GW_to_part": "5.5384615e-8",
         "ratio_to_100_loops_ideal": "540896.0"
       }
@@ -305,6 +344,8 @@
     "line_587_reported_reciprocal_CMB": 1000000.0,
     "nanograv_2103_f_NG_1e3_N_req_eff468": 6396,
     "nanograv_2103_f_NG_1e3_N_req_ideal": 2995,
-    "reciprocal_at_CMB": 144444.44444444444
+    "reciprocal_at_CMB": 144444.44444444444,
+    "regime_note": "A long-lived loop radiates nearly all of its rest energy mu*L into gravitational waves only when L >> L_crit (not merely L > L_crit).",
+    "sufficient_only_formula": "r / (1 + r)"
   }
 }
